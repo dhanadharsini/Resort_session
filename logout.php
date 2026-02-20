@@ -1,7 +1,16 @@
 <?php
 session_start();
-session_unset();
+
+/* Destroy session */
+$_SESSION = [];
 session_destroy();
+
+/* Delete cart cookie */
+if(isset($_COOKIE['resort_cart'])){
+    setcookie("resort_cart", "", time()-3600, "/");
+}
+
+/* Redirect */
 header("Location: rooms.php");
 exit();
 ?>
